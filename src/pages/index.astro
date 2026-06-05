@@ -228,6 +228,10 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 		
 		<div class="cart-footer" id="cartFooter">
+			<div class="cart-input-group">
+				<label class="cart-input-label" for="customerName">Nombre del cliente</label>
+				<input class="cart-input" type="text" id="customerName" placeholder="Ej. Juan Pérez" required />
+			</div>
 			<div class="cart-summary">
 				<span>Total:</span>
 				<span class="cart-total-price" id="cartTotal">$0</span>
@@ -1139,7 +1143,7 @@ import Layout from '../layouts/Layout.astro';
 		gap: 0.6rem;
 	}
 
-	.cart-item {
+	:global(.cart-item) {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
@@ -1148,15 +1152,15 @@ import Layout from '../layouts/Layout.astro';
 		border-radius: 8px;
 		border: 1px solid rgba(44, 37, 32, 0.03);
 		position: relative;
-		animation: slide-in 0.2s ease;
+		animation: cart-slide-in 0.2s ease;
 	}
 
-	@keyframes slide-in {
+	@keyframes cart-slide-in {
 		from { transform: translateX(10px); opacity: 0; }
 		to { transform: translateX(0); opacity: 1; }
 	}
 
-	.cart-item-img-wrapper {
+	:global(.cart-item-img-wrapper) {
 		width: 36px;
 		height: 36px;
 		background: #ebddca;
@@ -1168,60 +1172,61 @@ import Layout from '../layouts/Layout.astro';
 		flex-shrink: 0;
 	}
 
-	.cart-item-img {
+	:global(.cart-item-img) {
 		width: 80%;
 		height: 80%;
 		object-fit: cover;
 		border-radius: 50%;
 	}
 
-	.cart-item-details {
+	:global(.cart-item-details) {
 		flex-grow: 1;
 		display: flex;
 		flex-direction: column;
 		gap: 0.1rem;
 	}
 
-	.cart-item-name {
+	:global(.cart-item-name) {
 		font-size: var(--font-small);
 		font-weight: 600;
 		color: var(--color-dark);
 	}
 
-	.cart-item-price {
+	:global(.cart-item-price) {
 		font-size: var(--font-tiny);
 		color: var(--color-primary);
 		font-weight: 700;
 	}
 
-	.cart-item-actions {
+	:global(.cart-item-actions) {
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
 	}
 
-	.cart-qty-btn {
-		width: 18px;
-		height: 18px;
+	:global(.cart-qty-btn) {
+		width: 24px;
+		height: 24px;
 		border-radius: 50%;
-		background-color: var(--bg-primary);
-		border: 1px solid rgba(44, 37, 32, 0.08);
+		background-color: var(--color-primary);
+		border: none;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 700;
-		color: var(--color-dark);
-		transition: all 0.2s ease;
-	}
-
-	.cart-qty-btn:hover {
-		background-color: var(--color-primary);
 		color: var(--color-light);
-		border-color: var(--color-primary);
+		box-shadow: 0 2px 6px rgba(203, 122, 67, 0.15);
+		transition: all 0.2s ease;
+		cursor: pointer;
 	}
 
-	.cart-item-qty {
+	:global(.cart-qty-btn:hover) {
+		background-color: var(--color-primary-hover);
+		transform: scale(1.1);
+	}
+
+	:global(.cart-item-qty) {
 		font-size: var(--font-tiny);
 		font-weight: 600;
 		color: var(--color-dark);
@@ -1229,7 +1234,7 @@ import Layout from '../layouts/Layout.astro';
 		text-align: center;
 	}
 
-	.cart-item-remove {
+	:global(.cart-item-remove) {
 		color: var(--color-muted);
 		opacity: 0.6;
 		transition: opacity 0.2s ease, color 0.2s ease;
@@ -1238,7 +1243,7 @@ import Layout from '../layouts/Layout.astro';
 		align-items: center;
 	}
 
-	.cart-item-remove:hover {
+	:global(.cart-item-remove:hover) {
 		color: #cc4d4d;
 		opacity: 1;
 	}
@@ -1250,6 +1255,38 @@ import Layout from '../layouts/Layout.astro';
 		display: none;
 		flex-direction: column;
 		gap: 0.6rem;
+	}
+
+	.cart-input-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.cart-input-label {
+		font-size: var(--font-xsmall);
+		color: var(--color-muted);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	.cart-input {
+		border: 1px solid rgba(44, 37, 32, 0.1);
+		border-radius: 8px;
+		padding: 0.6rem 0.8rem;
+		font-family: var(--font-sans);
+		font-size: var(--font-small);
+		color: var(--color-dark);
+		background-color: #fff;
+		outline: none;
+		transition: border-color 0.2s, box-shadow 0.2s;
+	}
+
+	.cart-input:focus {
+		border-color: var(--color-secondary);
+		box-shadow: 0 0 0 3px rgba(119, 136, 120, 0.15);
 	}
 
 	.cart-summary {
@@ -1508,9 +1545,9 @@ import Layout from '../layouts/Layout.astro';
 </style>
 
 <script>
-	// CLIENT-SIDE EXPIRATION VERIFICATION (Expires in 2 days: May 30, 2026)
+	// CLIENT-SIDE EXPIRATION VERIFICATION (Expires in 3 weeks: June 26, 2026)
 	(function() {
-		const expirationDate = new Date('2026-05-30T20:34:00-03:00');
+		const expirationDate = new Date('2026-06-26T18:00:00-03:00');
 		if (new Date() > expirationDate) {
 			document.addEventListener('DOMContentLoaded', () => {
 				const body = document.body;
@@ -1562,7 +1599,7 @@ import Layout from '../layouts/Layout.astro';
 				container.appendChild(title);
 
 				const text = document.createElement('p');
-				text.textContent = 'Esta demo interactiva ha expirado después de su período de validez de 48 horas. Contacta al administrador para habilitar el acceso permanente.';
+				text.textContent = 'Esta demo interactiva ha expirado después de su período de validez de 3 semanas. Contacta al administrador para habilitar el acceso permanente.';
 				text.style.fontSize = '1rem';
 				text.style.color = '#8d8177';
 				text.style.lineHeight = '1.5';
@@ -1765,8 +1802,28 @@ import Layout from '../layouts/Layout.astro';
 		});
 	});
 
-	// Checkout process using multiple setTimeouts (payment simulation + auto-close)
-	checkoutBtn?.addEventListener('click', () => {
+	// Reset name input border on typing
+	document.getElementById('customerName')?.addEventListener('input', (e) => {
+		const target = e.target as HTMLInputElement;
+		target.style.borderColor = 'rgba(44, 37, 32, 0.1)';
+	});
+
+	// Checkout process using Fetch POST to SheetDB API + auto-close
+	checkoutBtn?.addEventListener('click', async () => {
+		if (cart.length === 0) return;
+
+		const customerNameInput = document.getElementById('customerName') as HTMLInputElement;
+		const customerName = customerNameInput?.value.trim();
+
+		if (!customerName) {
+			if (customerNameInput) {
+				customerNameInput.focus();
+				customerNameInput.style.borderColor = '#cc4d4d';
+			}
+			showToast('Por favor, ingresa tu nombre.');
+			return;
+		}
+
 		closeCart();
 		
 		// Open glassmorphism loading overlay
@@ -1774,16 +1831,43 @@ import Layout from '../layouts/Layout.astro';
 		checkoutStepLoading?.classList.remove('hidden');
 		checkoutStepSuccess?.classList.add('hidden');
 
-		// First setTimeout: simulate server side payment approval in 2.5 seconds
-		setTimeout(() => {
+		try {
+			// Concatenate all cart products into a single readable string
+			const productosStr = cart.map(item => `${item.name} (x${item.qty})`).join(', ');
+
+			const payload = {
+				data: {
+					nombre: customerName,
+					producto: productosStr
+				}
+			};
+
+			// Perform fetch await post
+			const response = await fetch('https://sheetdb.io/api/v1/896ohr4zxnajp', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify(payload)
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			// Transition to success step
 			checkoutStepLoading?.classList.add('hidden');
 			checkoutStepSuccess?.classList.remove('hidden');
 			
 			// Clear the shopping cart
 			cart = [];
+			if (customerNameInput) {
+				customerNameInput.value = '';
+				customerNameInput.style.borderColor = 'rgba(44, 37, 32, 0.1)';
+			}
 			updateCartDOM();
 
-			// Second setTimeout: automatically close the checkout success screen after 6 seconds of completion
+			// Automatically close the checkout success screen after 6 seconds of completion
 			const autoCloseTimeout = setTimeout(() => {
 				checkoutModal?.classList.remove('active');
 			}, 6000);
@@ -1794,7 +1878,12 @@ import Layout from '../layouts/Layout.astro';
 				checkoutModal?.classList.remove('active');
 			}, { once: true });
 
-		}, 2500);
+		} catch (error) {
+			console.error('Error recording purchase:', error);
+			// Hide the modal and alert the user
+			checkoutModal?.classList.remove('active');
+			alert('Hubo un problema al procesar tu compra. Por favor, intenta de nuevo.');
+		}
 	});
 
 	// Scroll reveal effect
